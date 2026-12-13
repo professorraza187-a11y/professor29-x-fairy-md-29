@@ -1,7 +1,6 @@
 /**
- * .cartoon <name>      — list cartoon episodes (Urdu / Hindi dubbed etc.)
- * .cartoon <name> -d   — download the first result that is short enough
- *                        for WhatsApp (up to 15 minutes)
+ * .cartoon <name>      — sends the episode directly (first result up to 15 minutes)
+ * .cartoon <name> -l   — only list results with links
  */
 const yts = require('yt-search');
 const { downloadYoutube } = require('../../utils/ytdl');
@@ -16,15 +15,17 @@ module.exports = {
   name: 'cartoon',
   aliases: ['cartoons', 'toon', 'kartoon'],
   category: 'entertainment',
-  description: 'Search / download cartoon episodes (e.g. .cartoon Tom and Jerry -d)',
-  usage: '.cartoon <name> [-d]',
+  description: 'Send a cartoon episode directly (e.g. .cartoon Tom and Jerry). Add -l to list links',
+  usage: '.cartoon <name> [-l]',
 
   async execute(sock, msg, args, extra) {
-    const wantDownload = args.some(a => a.toLowerCase() === '-d' || a.toLowerCase() === 'dl');
-    const query = args.filter(a => a.toLowerCase() !== '-d' && a.toLowerCase() !== 'dl').join(' ').trim();
+    const isFlag = (a) => ['-l', 'list', '-d', 'dl'].includes(a.toLowerCase());
+    const wantList = args.some(a => ['-l', 'list'].includes(a.toLowerCase()));
+    const wantDownload = !wantList;
+    const query = args.filter(a => !isFlag(a)).join(' ').trim();
 
     if (!query) {
-      return extra.reply('🧸 *CARTOON*\n\nUsage:\n• *.cartoon Tom and Jerry* — list\n• *.cartoon Doraemon urdu -d* — download\n• *.cartoon Motu Patlu hindi*');
+      return extra.reply('🧸 *CARTOON*\n\nUsage:\n• *.cartoon Tom and Jerry* — episode seedha aa jayegi\n• *.cartoon Doraemon urdu*\n• *.cartoon Motu Patlu hindi -l* — sirf list aur links');
     }
 
     await extra.react('🔎');
@@ -42,7 +43,7 @@ module.exports = {
       videos.forEach((v, i) => {
         text += `*${i + 1}. ${v.title}*\n📺 ${v.author?.name || 'Unknown'}  •  ⏱️ ${fmt(v.seconds)}\n🔗 ${v.url}\n\n`;
       });
-      text += `━━━━━━━━━━━━━━━━━━\n📥 Download: *.cartoon ${query} -d*\n(sirf 15 min tak ki episode WhatsApp ma bheji ja sakti ha)`;
+      text += `━━━━━━━━━━━━━━━━━━\n📥 Episode seedha lene ke liye: *.cartoon ${query}*\n(sirf 15 min tak ki episode WhatsApp ma bheji ja sakti ha)`;
       await extra.reply(text);
       return extra.react('✅');
     }
@@ -50,7 +51,7 @@ module.exports = {
     const pick = all.find(v => v.seconds <= 900);
     if (!pick) {
       await extra.react('❌');
-      return extra.reply('❌ Is naam ki sari episodes 15 min se lambi hain. Links ky liye *.cartoon ' + query + '* use karein.');
+      return extra.reply('❌ Is naam ki sari episodes 15 min se lambi hain. Links ky liye *.cartoon ' + query + ' -l* use karein.');
     }
 
     await extra.reply(`⏳ Downloading *${pick.title}* (${fmt(pick.seconds)})...`);
