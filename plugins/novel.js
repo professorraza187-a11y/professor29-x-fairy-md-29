@@ -1,20 +1,31 @@
-// .novel <name>  -> searches free/public-domain books (Project Gutenberg via Gutendex)
+// .novel <name>  -> searches free/public-domain books (gutenberg.org)
 // and sends the book file. Multiple matches are listed; reply with .novel <name> <number>.
 const { cmd } = require('../arslan');
 const axios = require('axios');
 
-const API = 'https://gutendex.com/books/';
+const SEARCH = 'https://www.gutenberg.org/ebooks/search/';
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; fairy-md-bot)' };
 
-function pickFormat(formats) {
-    const f = formats || {};
-    const keys = Object.keys(f);
-    const find = (re) => keys.find(k => re.test(k) && !/\.zip$/i.test(f[k]));
-    const k = find(/^application\/epub\+zip/) || find(/^application\/pdf/) || find(/^text\/plain/);
-    if (!k) return null;
-    const url = f[k];
-    if (/epub/.test(k)) return { url, mimetype: 'application/epub+zip', ext: 'epub' };
-    if (/pdf/.test(k)) return { url, mimetype: 'application/pdf', ext: 'pdf' };
-    return { url, mimetype: 'text/plain', ext: 'txt' };
+async function get(url, opts = {}, tries = 3) {
+    let err;
+    for (let i = 0; i < tries; i++) {
+        try { return await axios.get(url, { headers: UA, ...opts }); } catch (e) { err = e; }
+    }
+    throw err;
+}
+
+// Search gutenberg.org and return [{ id, title, author }]
+async function searchBooks(query) {
+    const { data } = await get(SEARCH, { params: { query }, timeout: 20000, responseType: 'text' });
+    const out = [];
+    const re = /<li class="booklink">[\s\S]*?href="\/ebooks\/(\d+)"[\s\S]*?<span class="title">([\s\S]*?)<\/span>(?:\s*<span class="subtitle">([\s\S]*?)<\/span>)?/g;
+    let m;
+    while ((m = re.exec(String(data)))) {
+        const dec = (t) => (t || '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').trim();
+        out.push({ id: m[1], title: dec(m[2]), author: dec(m[3]) });
+        if (out.length >= 10) break;
+    }
+    return out;
 }
 
 cmd({
@@ -33,27 +44,26 @@ cmd({
         const query = list.join(' ').trim();
         if (!query) return reply('📚 Novel ka naam likhein.\n\nExample:\n.novel pride and prejudice\n.novel dracula 2');
 
-        const { data } = await axios.get(API, { params: { search: query }, timeout: 20000 });
-        const books = (data.results || []).filter(b => pickFormat(b.formats));
+        const books = await searchBooks(query);
         if (!books.length) return reply(`❌ "${query}" naam ka novel nahi mila.\nEnglish naam try karein (sirf free/public-domain books milti hain).`);
 
         if (!pick && books.length > 1) {
-            const lines = books.slice(0, 10).map((b, i) =>
-                `${i + 1}. ${b.title}${b.authors && b.authors[0] ? ' - ' + b.authors[0].name : ''}`);
+            const lines = books.map((b, i) => `${i + 1}. ${b.title}${b.author ? ' - ' + b.author : ''}`);
             return reply(`📚 *Results for "${query}"*\n\n${lines.join('\n')}\n\nDownload ke liye number likhein:\n.novel ${query} 1`);
         }
 
         const book = books[Math.max(0, Math.min((pick || 1) - 1, books.length - 1))];
-        const fmt = pickFormat(book.formats);
         await reply(`⏳ *${book.title}* bheji ja rahi hai...`);
 
-        const file = await axios.get(fmt.url, { responseType: 'arraybuffer', timeout: 120000, maxContentLength: 90 * 1024 * 1024 });
-        const fileName = `${book.title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80)}.${fmt.ext}`;
+        const file = await get(`https://www.gutenberg.org/ebooks/${book.id}.epub.noimages`, {
+            responseType: 'arraybuffer', timeout: 120000, maxContentLength: 90 * 1024 * 1024
+        });
+        const fileName = `${book.title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80)}.epub`;
         await conn.sendMessage(from, {
             document: Buffer.from(file.data),
-            mimetype: fmt.mimetype,
+            mimetype: 'application/epub+zip',
             fileName,
-            caption: `📖 ${book.title}`
+            caption: `📖 ${book.title}${book.author ? '\n✍️ ' + book.author : ''}`
         }, { quoted: mek });
     } catch (e) {
         return reply(`❌ Novel nahi mil saka: ${e.message}`);
