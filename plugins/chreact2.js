@@ -1,7 +1,7 @@
 // .chreact2 <channel post url> [emojis]  -> react to a channel post from THIS bot (owner only)
 const { cmd } = require('../arslan');
 
-const DEFAULT_EMOJIS = ['❤️', '👍', '🔥'];
+const { CUTE_EMOJIS: DEFAULT_EMOJIS } = require('../lib/chreact');
 
 function parseEmojis(tokens) {
     const out = [];
