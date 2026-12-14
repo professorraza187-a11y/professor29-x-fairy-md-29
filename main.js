@@ -1890,6 +1890,11 @@ function setupAutoRestart(socket, number) {
         await deleteSessionFromMongoDB(sanitizedNumber);
         await removeNumberFromMongoDB(sanitizedNumber);
         socket.ev.removeAllListeners();
+        // Local creds.json must go too: a leftover registered:true file made every
+        // retry reuse the dead session (401 loop) and never request a new pairing code.
+        try {
+            await fs.remove(path.join(__dirname, 'session', `session_${sanitizedNumber}`));
+        } catch (e) { /* non-fatal */ }
     }
 
     socket.ev.on('connection.update', async (update) => {
