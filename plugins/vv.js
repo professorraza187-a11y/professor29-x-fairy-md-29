@@ -37,6 +37,25 @@ async (conn, mek, m, { from, isCreator, reply }) => {
             msg.viewOnceMessageV2Extension?.message || 
             msg
 
+        // Quoted copy mein kabhi media url/directPath nahi hota -> store se asli message lo
+        const _hasMedia = (x) => {
+            const t = require('@whiskeysockets/baileys').getContentType(x || {});
+            const mm = t && x[t];
+            return !!(mm && (mm.url || mm.directPath));
+        }
+        if (!_hasMedia(viewOnceMsg)) {
+            try {
+                const orig = await conn.store?.loadMessage(from, m.quoted.id)
+                const om = orig?.message
+                const inner = om?.viewOnceMessageV2?.message || om?.viewOnceMessage?.message ||
+                    om?.viewOnceMessageV2Extension?.message || om?.ephemeralMessage?.message?.viewOnceMessageV2?.message || om
+                if (inner && _hasMedia(inner)) viewOnceMsg = inner
+            } catch (e) {}
+        }
+        if (!_hasMedia(viewOnceMsg)) {
+            return reply("*❌ Is view once ka media WhatsApp ne hata diya hai (bot ne jab yeh message aaya tab receive nahi kiya). Naye view once par turant .vv karein.*")
+        }
+
         // Media ki type check karna (image, video, ya audio)
         const type = require('@whiskeysockets/baileys').getContentType(viewOnceMsg) || Object.keys(viewOnceMsg)[0]
         
