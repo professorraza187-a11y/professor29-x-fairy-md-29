@@ -188,7 +188,19 @@ ${menuText}`.trim() + (config.MENU_TAGLINE ? `\n\n${config.MENU_TAGLINE}` : '');
             }
         };
         if (!liveChannelJid) delete menuPayload.contextInfo.forwardedNewsletterMessageInfo;
-        await conn.sendMessage(m.chat, menuPayload, { quoted: fakevCard });
+        // Image upload kabhi WhatsApp hosts par fail ho jata hai -> retry, phir text menu
+        let sent = false;
+        for (let i = 0; i < 2 && !sent; i++) {
+            try { await conn.sendMessage(m.chat, menuPayload, { quoted: fakevCard }); sent = true; }
+            catch (e) {
+                console.error("Menu image send failed:", e.message);
+                await new Promise(r => setTimeout(r, 1500));
+            }
+        }
+        if (!sent) {
+            const textPayload = { text: caption, contextInfo: menuPayload.contextInfo };
+            await conn.sendMessage(m.chat, textPayload, { quoted: fakevCard });
+        }
 
         // 🎵 Menu song — media/menu-song.mp3 ya MENU_SONG link
         try {
