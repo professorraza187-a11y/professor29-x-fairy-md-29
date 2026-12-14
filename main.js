@@ -1178,6 +1178,7 @@ async function arslanPair(number, res = null, force = false) {
         conn.isReady = false; // flips to true only once 'connection.update' reports connection === 'open' below — see isNumberAlreadyConnected/getConnectionStatus, which used to (wrongly) treat "socket object exists" as "connected", even during the pairing-code window before the phone has linked
         activeSockets.set(sanitizedNumber, conn);
         store.bind(conn.ev);
+        conn.store = store; // plugins (e.g. .vv) can look up original messages
         installFooter(conn);
 
         // ========== LOAD PER-NUMBER CUSTOM BRANDING (white-label) ==========
