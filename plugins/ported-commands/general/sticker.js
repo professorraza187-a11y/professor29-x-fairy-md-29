@@ -40,6 +40,18 @@ module.exports = {
       };
     }
     
+    // Quoted copy kabhi media url/directPath ke bina aati hai -> store se asli message lo
+    const _hasUrl = (m) => {
+      const c = m?.imageMessage || m?.videoMessage || m?.documentMessage;
+      return !c || !!(c.url || c.directPath);
+    };
+    if (ctxInfo?.quotedMessage && !_hasUrl(targetMessage.message)) {
+      try {
+        const orig = await sock.store?.loadMessage(chatId, ctxInfo.stanzaId);
+        if (orig?.message && _hasUrl(orig.message)) targetMessage = orig;
+      } catch (e) {}
+    }
+
     const mediaMessage =
       targetMessage.message?.imageMessage ||
       targetMessage.message?.videoMessage ||
