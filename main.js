@@ -1906,7 +1906,9 @@ function setupAutoRestart(socket, number) {
         const errorMessage = lastDisconnect && lastDisconnect.error && lastDisconnect.error.message;
         const sanitizedNumber = normalizePhoneNumber(number);
         // true once the phone has actually linked this session (not a half-finished pairing)
-        const isRegistered = !!(socket.authState && socket.authState.creds && socket.authState.creds.registered) || !!socket.user;
+        // NOTE: don't use socket.user here - requestPairingCode() sets creds.me before the
+        // phone links, so an unfinished pairing looked registered and reconnect-looped forever.
+        const isRegistered = !!(socket.authState && socket.authState.creds && socket.authState.creds.registered);
         arslanLog(`Connection closed for ${number}: ${statusCode} - ${errorMessage}`, 'warning');
         // 405 = WhatsApp rejected our client version -> refetch the live one on the next attempt
         if (statusCode === 405) invalidateWAVersion();
