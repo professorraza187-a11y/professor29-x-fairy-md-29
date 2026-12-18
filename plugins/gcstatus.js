@@ -35,6 +35,12 @@ async (conn, mek, m, { reply, q, isOwner, from }) => {
                 );
                 await conn.relayMessage(g.id, msg.message, { messageId: msg.key.id });
                 ok.push(g.subject || g.id);
+                // Notify the group itself, with the bot name
+                try {
+                    await conn.sendMessage(g.id, {
+                        text: `╭━━〔 ${botName} 〕━━⬣\n┃ 📡 Group status laga diya gaya hai\n┃ 🤖 Bot : ${botName}\n┃ 🔗 ${text}\n╰━━━━━━━━━━━━━━━━⬣`
+                    });
+                } catch (_) {}
             } catch (e) {
                 failed.push(`${g.subject || g.id} (${e.message})`);
             }
