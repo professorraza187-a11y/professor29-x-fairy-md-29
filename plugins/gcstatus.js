@@ -48,7 +48,7 @@ async (conn, mek, m, { reply, q, isOwner, from }) => {
                     };
                     if (!config.CHANNEL_JID) delete ctx.forwardedNewsletterMessageInfo;
                     await conn.sendMessage(g.id, {
-                        text: `🤖 Bot : ${botName}\n👑 Owner : ${config.OWNER_NAME}\n📢 Channel : ${config.CHANNEL_LINK}`,
+                        text: `🤖 Bot : ${botName}\n👑 Owner : ${config.OWNER_NAME}`,
                         contextInfo: ctx
                     });
                 } catch (_) {}
