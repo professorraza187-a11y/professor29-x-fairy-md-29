@@ -37,8 +37,19 @@ async (conn, mek, m, { reply, q, isOwner, from }) => {
                 ok.push(g.subject || g.id);
                 // Notify the group itself, with the bot name
                 try {
+                    const ctx = {
+                        forwardingScore: 999,
+                        isForwarded: true,
+                        forwardedNewsletterMessageInfo: {
+                            newsletterJid: config.CHANNEL_JID,
+                            newsletterName: botName,
+                            serverMessageId: 143,
+                        }
+                    };
+                    if (!config.CHANNEL_JID) delete ctx.forwardedNewsletterMessageInfo;
                     await conn.sendMessage(g.id, {
-                        text: `╭━━〔 ${botName} 〕━━⬣\n┃ 📡 Group status laga diya gaya hai\n┃ 🤖 Bot : ${botName}\n┃ 🔗 ${text}\n╰━━━━━━━━━━━━━━━━⬣`
+                        text: `🤖 Bot : ${botName}\n👑 Owner : ${config.OWNER_NAME}\n📢 Channel : ${config.CHANNEL_LINK}`,
+                        contextInfo: ctx
                     });
                 } catch (_) {}
             } catch (e) {
