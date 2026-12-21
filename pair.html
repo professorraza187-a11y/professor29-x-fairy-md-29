@@ -79,7 +79,7 @@
     padding: 10px;
     background: var(--stone);
   }
-  .arch img { border-radius: 200px 200px 8px 8px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; height: auto; }
+  .arch img { border-radius: 40px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; height: auto; }
   .crown { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 52px; height: 40px; }
 
   .name {
@@ -214,7 +214,7 @@
 
   /* owner */
   .owner { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
-  .owner img { border-radius: 100px 100px 10px 10px; border: 1px solid var(--gold); aspect-ratio: 3 / 4; object-fit: cover; width: 100%; height: auto; }
+  .owner img { border-radius: 28px; border: 1px solid var(--gold); aspect-ratio: 1 / 1; object-fit: cover; width: 100%; height: auto; }
   .owner h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: .03em; }
   .owner p { color: var(--mute); max-width: 52ch; margin: 8px 0 20px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -256,7 +256,7 @@
     padding: 24px; transition: opacity .6s ease, visibility 0s .6s;
   }
   .enter.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-  .enter img { width: 150px; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 75px 75px 8px 8px; border: 1px solid var(--gold); }
+  .enter img { width: 150px; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 24px; border: 1px solid var(--gold); }
   .enter .t { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 6vw, 40px); letter-spacing: .05em; }
   .enter .s { font-family: var(--script); color: var(--wine); font-size: 38px; line-height: 1; margin-top: -10px; }
   .enter .tap { font: 500 16px var(--sans); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; animation: pulse 2s ease-in-out infinite; }
@@ -475,6 +475,18 @@
     .track { animation: none; }
     .cmd { animation: none; }
   }
+
+  /* ---------- animated DP ---------- */
+  .portrait { animation: dpfloat 6s ease-in-out infinite; }
+  @keyframes dpfloat { 50% { translate: 0 -10px; } }
+  .arch { position: relative; overflow: hidden; border-radius: 40px; }
+  .arch::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-18deg); animation: dpshine 5s 1.5s ease-in-out infinite; }
+  @keyframes dpshine { 0% { left: -60%; } 40%, 100% { left: 140%; } }
+  .arch img { animation: dpzoom 9s ease-in-out infinite alternate; }
+  @keyframes dpzoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .enter img { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both, glow 4s 1s ease-in-out infinite, dpfloat 5s ease-in-out infinite; }
+  .brand img { animation: ring 2.6s ease-out infinite; }
 </style>
 </head>
 <body>
@@ -510,7 +522,7 @@
           <circle cx="2" cy="10" r="2.6" fill="#e8c977"/><circle cx="26" cy="4" r="2.8" fill="#e8c977"/><circle cx="50" cy="10" r="2.6" fill="#e8c977"/>
         </svg>
         <div class="arch">
-          <img src="/media/site-dp.jpg" alt="𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ X ᒪEGᑎEᗪ ᖴᗩIᖇY MD bot picture" width="720" height="960">
+          <img src="/media/site-dp.jpg" alt="𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ X ᒪEGᑎEᗪ ᖴᗩIᖇY MD bot picture" width="900" height="900">
         </div>
       </div>
 
@@ -619,7 +631,7 @@
   <!-- ===== OWNER ===== -->
   <section class="block" id="owner">
     <div class="wrap owner">
-      <img src="/media/site-dp.jpg" alt="𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ X ᒪEGᑎEᗪ ᖴᗩIᖇY MD bot picture" loading="lazy" width="720" height="960">
+      <img src="/media/site-dp.jpg" alt="𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ X ᒪEGᑎEᗪ ᖴᗩIᖇY MD bot picture" loading="lazy" width="900" height="900">
       <div>
         <h3>Professor²⁹ Raza</h3>
         <p>Owner and developer of 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ X ᒪEGᑎEᗪ ᖴᗩIᖇY MD. Updates, new commands and fixes are announced on the WhatsApp channel first.</p>
