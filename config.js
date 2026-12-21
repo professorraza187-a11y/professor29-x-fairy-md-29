@@ -154,7 +154,7 @@ module.exports = {
      * @description Owner name
      * @type {string}
      */
-    OWNER_NAME: process.env.OWNER_NAME || '𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩',
+    OWNER_NAME: process.env.OWNER_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹⎯𝆺𝑋 𝑓𝑎𝑖𝑟𝑦 ᗰᗪᥫ᭡',
 
     /**
      * @description Owner's WhatsApp numbers (multiple owners supported).
