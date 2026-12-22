@@ -48,7 +48,7 @@ cmd({
     filename: __filename
 }, async (conn, mek, m, { from, reply, q }) => {
     try {
-        const input = (q || "").trim();
+        const input = (q || "").trim() || require("./utils/social").findLink("", mek, "youtube");
         if (!input) return reply("❌ Please provide a YouTube URL or search query.\nExample: .yt believer imagine dragons");
 
         const isUrl = /youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\//.test(input);
@@ -181,34 +181,11 @@ cmd({
     pattern: "fbhd",
     alias: ["facebook2", "fbdl2"],
     react: "📘",
-    desc: "Download Facebook video (supports HD quality)",
+    desc: "Download Facebook video (HD)",
     category: "download",
-    use: ".fbhd <url> [hd]",
+    use: ".fbhd <url>",
     filename: __filename
-}, async (conn, mek, m, { from, reply, args }) => {
-    try {
-        const url = args[0];
-        if (!url) return reply("❌ Please provide a Facebook video URL.\nExample: .fbhd https://fb.watch/xxxx hd");
-
-        const wantHD = (args.slice(1).join(" ").trim().toLowerCase() === "hd");
-        const res = await fetchWithRetry(`https://backend1.tioo.eu.org/fbdown?url=${encodeURIComponent(url)}`, {}, 3, 15000);
-        const data = res.data;
-        if (!data?.status) return reply("❌ Failed to fetch this video. Check the link.");
-
-        let videoUrl = wantHD ? (data.HD || data.hd || data.Normal_video || data.normal_video)
-                               : (data.Normal_video || data.normal_video || data.HD || data.hd);
-        if (!videoUrl) return reply("❌ No downloadable video found at that link.");
-
-        await conn.sendMessage(from, {
-            video: { url: videoUrl },
-            mimetype: "video/mp4",
-            caption: `📘 *Facebook Video*\n\n${config.BOT_NAME}`
-        }, { quoted: fakevCard });
-    } catch (e) {
-        console.error("FBHD Error:", e.message);
-        reply("❌ Failed to download. Try .fb instead.");
-    }
-});
+}, async (conn, mek, m, { q }) => require("./utils/social").sendSocialVideo(conn, mek, "facebook", q));
 
 // ---------------------------------------------
 // 📁 MEDIAFIRE — .mediafire <url>

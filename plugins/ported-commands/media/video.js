@@ -15,7 +15,7 @@ module.exports = {
   async execute(sock, msg, args) {
     const chatId = msg.key.remoteJid;
     try {
-      const query = args.join(' ').trim();
+      const query = args.join(' ').trim() || require('../../utils/social').findLink('', msg, 'youtube');
       if (!query) {
         return await sock.sendMessage(chatId, { text: 'Usage: .video <name or link>' }, { quoted: msg });
       }
