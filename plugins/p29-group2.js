@@ -29,9 +29,8 @@ cmd({
     const sub = String(args[0] || '').toLowerCase();
     if (sub === 'test') {
         try {
-            const { makeCard, getBotDp } = require('../lib/welcomecard');
-            const avatar = await getBotDp(conn);
-            const image = await makeCard({ type: 'welcome', name: pushname || bare(sender), count: isGroup ? participants.length : 1, avatar });
+            const { makeCard } = require('../lib/welcomecard');
+            const image = await makeCard({ type: 'welcome', name: pushname || bare(sender), count: isGroup ? participants.length : 1 });
             return conn.sendMessage(from, { image, caption: '🎴 Welcome card ka namoona' }, { quoted: mek });
         } catch (e) {
             return reply('❌ Card nahi ban saka: ' + e.message);
@@ -43,7 +42,7 @@ cmd({
         const patch = { WELCOME_CARD: 'true', WELCOME: 'true', GOODBYE: 'true' };
         Object.assign(config || {}, patch);
         await updateUserConfigInMongoDB(num, patch);
-        return reply('✅ Welcome card *ON*\nAb naye member ke aane / jaane par bot ki DP wala photo card jayega.\n(.welcome aur .goodbye bhi on kar diye)\n\nNamoona dekhne ke liye: *.welcomecard test*');
+        return reply('✅ Welcome card *ON*\nAb naye member ke aane / jaane par photo card jayega.\n(.welcome aur .goodbye bhi on kar diye)\n\nNamoona dekhne ke liye: *.welcomecard test*');
     }
     if (sub === 'off') {
         Object.assign(config || {}, { WELCOME_CARD: 'false' });
