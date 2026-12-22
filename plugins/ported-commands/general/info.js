@@ -80,32 +80,11 @@ module.exports = {
         }
       } : undefined;
 
-      // Bot image (utils/bot_image.jpg or profile pic)
-      const imagePath = path.join(__dirname, '../../utils/bot_image.jpg');
-      let imageBuffer = null;
-      if (fs.existsSync(imagePath)) {
-        imageBuffer = fs.readFileSync(imagePath);
-      } else {
-        try {
-          imageBuffer = { url: await sock.profilePictureUrl(sock.user.id, 'image') };
-        } catch {}
-      }
-
-      // Send only image+text (no button)
-      if (imageBuffer) {
-        await sock.sendMessage(extra.from, {
-          image: imageBuffer,
-          caption,
-          ...(contextInfo ? { contextInfo } : {}),
-          mentions: [extra.sender]
-        }, { quoted: msg });
-      } else {
-        await sock.sendMessage(extra.from, {
-          text: caption,
-          ...(contextInfo ? { contextInfo } : {}),
-          mentions: [extra.sender]
-        }, { quoted: msg });
-      }
+      await sock.sendMessage(extra.from, {
+        text: caption,
+        ...(contextInfo ? { contextInfo } : {}),
+        mentions: [extra.sender]
+      }, { quoted: msg });
 
       await extra.react('✅');
     } catch (error) {

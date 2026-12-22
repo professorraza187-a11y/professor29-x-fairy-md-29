@@ -79,33 +79,12 @@ module.exports = {
       menuText += `💡 Type ${config.PREFIX}help <command> for more info\n`;
       menuText += `🌟 Bot Version: ${config.version || '1.0.0'}`;
 
-      // Try to send with bot image (like menu.js)
-      const imagePath = path.join(__dirname, '../../utils/bot_image.jpg');
-      
-      if (fs.existsSync(imagePath) && menuText.length <= MAX_CAPTION_LENGTH) {
-        const imageBuffer = fs.readFileSync(imagePath);
+      const chunks = chunkText(menuText);
+      for (let i = 0; i < chunks.length; i++) {
         await sock.sendMessage(extra.from, {
-          image: imageBuffer,
-          caption: menuText,
-          mentions: [extra.sender],
-          contextInfo: {
-            forwardingScore: 1,
-            isForwarded: true,
-            forwardedNewsletterMessageInfo: {
-              newsletterJid: config.CHANNEL_JID,
-              newsletterName: config.BOT_NAME,
-              serverMessageId: -1
-            }
-          }
-        }, { quoted: msg });
-      } else {
-        const chunks = chunkText(menuText);
-        for (let i = 0; i < chunks.length; i++) {
-          await sock.sendMessage(extra.from, {
-            text: chunks[i],
-            mentions: [extra.sender]
-          }, { quoted: i === 0 ? msg : null });
-        }
+          text: chunks[i],
+          mentions: [extra.sender]
+        }, { quoted: i === 0 ? msg : null });
       }
       
     } catch (error) {
