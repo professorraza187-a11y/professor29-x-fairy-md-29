@@ -32,7 +32,7 @@ module.exports = {
 
         userEmails.set(sender, email);
 
-        const replyText = `*📧 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Temp Mail*\n\n` +
+        const replyText = `*📧 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Temp Mail*\n\n` +
           `✅ *Aapki Temporary Email:*\n\`${email}\`\n\n` +
           `📥 *Inbox check karne ke liye likhein:*\n` +
           `_` + prefix + `tempmail inbox_\n\n` +
@@ -64,7 +64,7 @@ module.exports = {
 
         userEmails.set(sender, customEmail);
 
-        const replyText = `*📧 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Custom Temp Mail*\n\n` +
+        const replyText = `*📧 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Custom Temp Mail*\n\n` +
           `✅ *Aapki Custom Email Set Ho Gayi Hai:*\n\`${customEmail}\`\n\n` +
           `📥 *Inbox check karne ke liye likhein:*\n` +
           `_` + prefix + `tempmail inbox_`;

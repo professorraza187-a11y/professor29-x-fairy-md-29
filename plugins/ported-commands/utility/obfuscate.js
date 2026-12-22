@@ -65,7 +65,7 @@ module.exports = {
             let originalCode = fs.readFileSync(inputPath, 'utf8');
 
             // Replace dummy "Shahan" placeholders with actual bot name
-            const botName = config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+            const botName = config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
             originalCode = originalCode.replace(/Shahan(_\d+)?/g, botName);
 
             const result = JavaScriptObfuscator.obfuscate(originalCode, {

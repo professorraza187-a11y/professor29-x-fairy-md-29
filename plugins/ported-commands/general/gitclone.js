@@ -77,7 +77,7 @@ module.exports = {
       // File system par zip save karein
       fs.writeFileSync(filePath, response.data);
 
-      const captionText = `*📦 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Git Cloner*\n\n` +
+      const captionText = `*📦 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Git Cloner*\n\n` +
         `📂 *Repo:* ${owner}/${repo}\n` +
         `✅ Zip archive successfully generate ho gaya hai!`;
 

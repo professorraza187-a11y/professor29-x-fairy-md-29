@@ -44,7 +44,7 @@ module.exports = {
       const q = WYR_QUESTIONS[Math.floor(Math.random() * WYR_QUESTIONS.length)];
 
       const text =
-        `*🤔 WOULD YOU RATHER? — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*\n` +
+        `*🤔 WOULD YOU RATHER? — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n` +
         `👤 *${senderName}* ne poocha!\n\n` +
         `*Tum kya choose karoge?*\n\n` +

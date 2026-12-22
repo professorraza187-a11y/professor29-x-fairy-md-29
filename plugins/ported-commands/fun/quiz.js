@@ -48,7 +48,7 @@ module.exports = {
       const optionLetters = ['1️⃣', '2️⃣', '3️⃣', '4️⃣'];
 
       const questionText =
-        `*🎮 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 QUIZ TIME!*\n` +
+        `*🎮 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ QUIZ TIME!*\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n` +
         `❓ *${randomQ.q}*\n\n` +
         randomQ.options.map((opt, i) => `${optionLetters[i]} ${opt}`).join('\n') +

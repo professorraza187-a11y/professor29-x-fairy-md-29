@@ -28,7 +28,7 @@ module.exports = {
         return extra.reply(`❌ IP details nahi mil saki. Sahi IP address ya domain name enter karein.`);
       }
 
-      const resultText = `*🌐 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 IP Lookup*\n\n` +
+      const resultText = `*🌐 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ IP Lookup*\n\n` +
         `🎯 *Target:* ${query}\n` +
         `📍 *IP:* ${data.query}\n` +
         `🌍 *Country:* ${data.country} (${data.countryCode})\n` +

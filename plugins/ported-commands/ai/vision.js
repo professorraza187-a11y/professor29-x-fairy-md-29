@@ -63,7 +63,7 @@ module.exports = {
       const response = await axios.get(aiUrl, { timeout: 30000 });
       const aiAnswer = response.data || "I have analyzed the image.";
 
-      const formattedReply = `*👁️ ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Vision AI*\n\n` +
+      const formattedReply = `*👁️ 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Vision AI*\n\n` +
         `📝 *Prompt:* ${promptText}\n\n` +
         `🤖 *Answer:*\n${aiAnswer}`;
 

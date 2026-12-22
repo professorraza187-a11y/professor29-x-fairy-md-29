@@ -40,7 +40,7 @@ async (conn, mek, m, { from, q, reply }) => {
 `
         }
 
-        text += "*👑 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 WHATSAPP BOT 👑*"
+        text += "*👑 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ WHATSAPP BOT 👑*"
 
         await conn.sendMessage(
             from,

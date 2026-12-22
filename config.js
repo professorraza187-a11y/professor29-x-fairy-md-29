@@ -133,8 +133,8 @@ module.exports = {
     maxWarnings: parseInt(process.env.MAX_WARNINGS, 10) || 3,
     // used by .menu / .list / .uptime / sticker commands
     version: (() => { try { return require('./package.json').version; } catch (e) { return '2.0.0'; } })(),
-    packname: process.env.PACKNAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ',
-    author: process.env.AUTHOR || 'ᑭᖇOᖴESSOᖇ ²⁹',
+    packname: process.env.PACKNAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡',
+    author: process.env.AUTHOR || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹',
     // optional API overrides for ported commands (all commands have built-in defaults)
     apis: {},
 
@@ -148,7 +148,7 @@ module.exports = {
      * @description Display name of the bot
      * @type {string}
      */
-    BOT_NAME: process.env.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩',
+    BOT_NAME: process.env.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡',
 
     /**
      * @description Owner name
@@ -175,7 +175,7 @@ module.exports = {
      * @description Bot footer text
      * @type {string}
      */
-    BOT_FOOTER: process.env.BOT_FOOTER || '> *Powered by PROFESSOR²⁹ MD*',
+    BOT_FOOTER: process.env.BOT_FOOTER || '> *Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*',
 
     /**
      * @description Ye line bot ke HAR reply (har command) ke end me khud lag jati hai.
@@ -184,8 +184,8 @@ module.exports = {
      */
     // Menu ke bilkul neeche wali line (purane "📢 Channel Join Karein: link" ki jagah)
     // Railway Variable MENU_TAGLINE se badal sakte hain; khali chhorein to line nahi aayegi.
-    MENU_TAGLINE: process.env.MENU_TAGLINE !== undefined ? process.env.MENU_TAGLINE : 'ʜᴀᴛᴛᴇʀꜱ ᴋɪ ʙᴀᴊɪ ᴋᴀ ᴄʀᴜꜱʜ 🫶🏻 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ ᴏɴ ᴛᴏᴘ 🌚🚩\n🕊️ ᴘʀᴀʏ ꜰᴏʀ ᴘᴀʟᴇꜱᴛɪɴᴇ 🇵🇸 ᴀɴᴅ ᴋᴀꜱʜᴍɪʀ 🫠 ᴀɴᴅ ᴋʜʀ ❣️',
-    FOOTER_TEXT: process.env.FOOTER_TEXT !== undefined ? process.env.FOOTER_TEXT : '> *Powered by PROFESSOR²⁹ MD*',
+    MENU_TAGLINE: process.env.MENU_TAGLINE !== undefined ? process.env.MENU_TAGLINE : 'ʜᴀᴛᴛᴇʀꜱ ᴋɪ ʙᴀᴊɪ ᴋᴀ ᴄʀᴜꜱʜ 🫶🏻 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ ᴏɴ ᴛᴏᴘ 🌚🚩\n🕊️ ᴘʀᴀʏ ꜰᴏʀ ᴘᴀʟᴇꜱᴛɪɴᴇ 🇵🇸 ᴀɴᴅ ᴋᴀꜱʜᴍɪʀ 🫠 ᴀɴᴅ ᴋʜʀ ❣️',
+    FOOTER_TEXT: process.env.FOOTER_TEXT !== undefined ? process.env.FOOTER_TEXT : '> *Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*',
 
     // ═══════════════════════════════════════════
     //  👁️ STATUS AUTOMATION
@@ -455,7 +455,7 @@ module.exports = {
      * @description Repository link
      * @type {string}
      */
-    REPO: process.env.REPO || 'https://github.com/YOUR-GITHUB-USERNAME/ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩',
+    REPO: process.env.REPO || 'https://github.com/YOUR-GITHUB-USERNAME/𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡',
 
     // ═══════════════════════════════════════════
     //  🐛 DEBUG & LOGGING

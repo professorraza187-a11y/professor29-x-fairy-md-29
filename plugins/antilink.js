@@ -95,7 +95,7 @@ cmd({
 • ${prefix}antilink on kick - Delete link + kick after ${config.maxWarnings || 3} warns
 • ${prefix}antilink off - Disable system
 
-💖 *Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*`);
+💖 *Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*`);
     }
 
     if (mode === 'on') {
@@ -109,11 +109,11 @@ cmd({
 🔹 Links (except allowed domains) will be removed.
 🔹 Admins and owner are never touched.
 
-💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`);
+💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`);
     }
 
     database.updateGroupSettings(from, { antilink: false });
-    return reply(`❌ *Anti-Link Deactivated!*\n\n📌 Links will no longer be filtered.\n\n💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`);
+    return reply(`❌ *Anti-Link Deactivated!*\n\n📌 Links will no longer be filtered.\n\n💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`);
 });
 
 // ============================================
@@ -149,7 +149,7 @@ cmd({
         const warn = database.addWarning(from + '#antilink', sender, 'Link');
 
         await conn.sendMessage(from, {
-            text: `🔗 *Link detected & removed!*\n\n⚠️ Sharing links is not allowed here.\n👤 User: @${senderNumber}\n📊 Warn: ${warn.count}/${maxWarns}\n\n💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`,
+            text: `🔗 *Link detected & removed!*\n\n⚠️ Sharing links is not allowed here.\n👤 User: @${senderNumber}\n📊 Warn: ${warn.count}/${maxWarns}\n\n💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`,
             mentions: [sender]
         });
 
@@ -170,4 +170,4 @@ cmd({
     }
 });
 
-console.log('🔗 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 - Anti-Link Plugin Loaded! 💖');
+console.log('🔗 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ - Anti-Link Plugin Loaded! 💖');

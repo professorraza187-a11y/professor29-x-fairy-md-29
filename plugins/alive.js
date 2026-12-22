@@ -6,7 +6,7 @@ const { fakevCard } = require('../lib/fakevCard');
 const config = require("../config");
 
 let botStartTime = Date.now(); // Recording the start time of the bot
-const ALIVE_IMG = config.IMAGE_PATH; // ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 branding image
+const ALIVE_IMG = config.IMAGE_PATH; // 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ branding image
 
 cmd({
     pattern: "alive",
@@ -17,7 +17,7 @@ cmd({
 }, async (conn, mek, m, { reply, from }) => {
     try {
         const brand = conn.brand || null;
-        const botDisplayName = (brand && brand.botName) || config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+        const botDisplayName = (brand && brand.botName) || config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
         const channelJid = (brand && brand.channelJid) || config.CHANNEL_JID;
         const channelName = botDisplayName;
 

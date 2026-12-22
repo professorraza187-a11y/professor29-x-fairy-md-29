@@ -37,16 +37,16 @@ const PRAISES = [
 ];
 
 const PUNISHMENTS = [
-  '🎤 Abhi voice note mein "Main ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 ka fan hoon" kaho!',
+  '🎤 Abhi voice note mein "Main 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ ka fan hoon" kaho!',
   '🤸 10 jumping jacks karo aur video bhejo!',
   '📸 Apni sabse funny selfie abhi group mein bhejo!',
   '✍️ "Main galat tha/thi" 10 baar type karo!',
   '🎵 30 second ka gana sunao voice note mein!',
   '🙏 Group ke har member ko sorry bolo!',
-  '👑 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 ki tarif mein 5 lines likho!',
+  '👑 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ ki tarif mein 5 lines likho!',
   '😂 Apna sab se sharmindagi wala moment share karo!',
   '🏃 Ghar mein 3 chakkar lagao — proof chahiye!',
-  '📢 Apna WhatsApp status lagao "ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 best bot hai" — 1 ghante ke liye!',
+  '📢 Apna WhatsApp status lagao "𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ best bot hai" — 1 ghante ke liye!',
 ];
 
 module.exports = {
@@ -85,7 +85,7 @@ module.exports = {
 
       // Dramatic targeting effect
       const aimText =
-        `*🎯 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 — SHIKAR MODE*\n` +
+        `*🎯 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ — SHIKAR MODE*\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n` +
         `👁️ Target lock ho raha hai...\n` +
         `@${targetPhone} 🔴\n\n` +
@@ -129,13 +129,13 @@ module.exports = {
       }
 
       const finalText =
-        `*${emoji} ${title} — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*\n` +
+        `*${emoji} ${title} — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n` +
         `🎯 *Target:* @${targetPhone}\n` +
         `👑 *Owner ka Hukum!*\n\n` +
         `${content}\n\n` +
         `━━━━━━━━━━━━━━━━━━━━\n` +
-        `⚡ *Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*`;
+        `⚡ *Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*`;
 
       await sock.sendMessage(chatId, {
         text: finalText,

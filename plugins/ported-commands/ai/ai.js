@@ -39,7 +39,7 @@ module.exports = {
         return extra.reply(`❌ AI response nahi de saka. Dobara try karein.`);
       }
 
-      const formattedReply = `*🤖 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 AI*\n\n${aiReply}`;
+      const formattedReply = `*🤖 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ AI*\n\n${aiReply}`;
 
       // Message ka jawab dena
       await extra.reply(formattedReply);

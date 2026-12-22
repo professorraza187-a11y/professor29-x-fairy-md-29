@@ -62,7 +62,7 @@ module.exports = {
       video: res.buffer,
       mimetype: 'video/mp4',
       fileName: `${title.replace(/[^\w\s-]/g, '').trim() || 'cartoon'}.mp4`,
-      caption: `🧸 *${title}*\n\n> © ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`,
+      caption: `🧸 *${title}*\n\n> © 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`,
     }, { quoted: msg });
     await extra.react('✅');
   },

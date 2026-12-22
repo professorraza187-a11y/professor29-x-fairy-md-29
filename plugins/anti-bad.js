@@ -94,7 +94,7 @@ cmd({
 • ${prefix}antibad on kick - Kick on bad words
 • ${prefix}antibad off - Disable system
 
-💖 *Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*`);
+💖 *Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*`);
     }
 
     // ─── TOGGLE ON ───
@@ -113,7 +113,7 @@ cmd({
 📌 *Action:* ${actionMsg}
 🔹 *Bad words will be filtered.*
 
-💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`);
+💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`);
 
         await arslan.sendMessage(from, {
             text: `╭────────────────────◇
@@ -136,7 +136,7 @@ cmd({
 
 📌 Bad words will no longer be filtered.
 
-💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`);
+💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`);
     }
 });
 
@@ -226,7 +226,7 @@ cmd({
 👤 User: @${senderNumber}
 📊 Warn: ${warnCount}/${maxWarns}
 
-💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`;
+💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`;
 
     await arslan.sendMessage(from, {
         text: warnMsg,
@@ -243,7 +243,7 @@ cmd({
 📌 Reason: Repeated bad words (${warnCount} warns)
 👤 User: @${senderNumber}
 
-💖 Powered by ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`,
+💖 Powered by 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`,
                 mentions: [sender]
             });
             
@@ -255,4 +255,4 @@ cmd({
     }
 });
 
-console.log('🚫 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 - Anti-Bad Words Plugin Loaded! 💖');
+console.log('🚫 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ - Anti-Bad Words Plugin Loaded! 💖');

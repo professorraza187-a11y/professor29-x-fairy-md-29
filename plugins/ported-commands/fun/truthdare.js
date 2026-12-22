@@ -70,7 +70,7 @@ module.exports = {
         const type = isTrue ? '🔮 TRUTH' : '🔥 DARE';
 
         await extra.reply(
-          `*🎮 TRUTH OR DARE — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*\n` +
+          `*🎮 TRUTH OR DARE — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*\n` +
           `━━━━━━━━━━━━━━━━━━━━\n\n` +
           `👤 *${senderName}* ko mila: *${type}*\n\n` +
           `${result}\n\n` +
@@ -85,7 +85,7 @@ module.exports = {
       if (choice === 'truth') {
         const truth = TRUTHS[Math.floor(Math.random() * TRUTHS.length)];
         await extra.reply(
-          `*🔮 TRUTH — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*\n` +
+          `*🔮 TRUTH — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*\n` +
           `━━━━━━━━━━━━━━━━━━━━\n\n` +
           `👤 *${senderName}* — Sach bolna hoga! 😈\n\n` +
           `${truth}\n\n` +
@@ -95,7 +95,7 @@ module.exports = {
       } else {
         const dare = DARES[Math.floor(Math.random() * DARES.length)];
         await extra.reply(
-          `*🔥 DARE — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩*\n` +
+          `*🔥 DARE — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡*\n` +
           `━━━━━━━━━━━━━━━━━━━━\n\n` +
           `👤 *${senderName}* — Himmat hai toh karo! 😎\n\n` +
           `${dare}\n\n` +

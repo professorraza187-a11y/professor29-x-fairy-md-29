@@ -27,7 +27,7 @@ async (conn, mek, m, { reply, pushname, q, isOwner, participants }) => {
         // TEXT STATUS
         if (!m.quoted && caption) {
             await conn.sendMessage("status@broadcast", {
-                text: `╭━━〔 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 〕━━⬣\n┃ 👤 User : ${pushname}\n┃ ⏰ Time : ${stamp}\n┃\n┃ 💬 Message:\n┃ ${caption}\n╰━━━━━━━━━━━━━━━━⬣`,
+                text: `╭━━〔 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ 〕━━⬣\n┃ 👤 User : ${pushname}\n┃ ⏰ Time : ${stamp}\n┃\n┃ 💬 Message:\n┃ ${caption}\n╰━━━━━━━━━━━━━━━━⬣`,
                 backgroundColor: "#315575",
                 font: 1
             }, sendOpts);
@@ -56,8 +56,8 @@ async (conn, mek, m, { reply, pushname, q, isOwner, participants }) => {
 
         const media = await quoted.download();
         let content;
-        if (type === 'imageMessage') content = { image: media, caption: `📸 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩\n\n${mediaCaption}` };
-        else if (type === 'videoMessage') content = { video: media, caption: `🎥 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩\n\n${mediaCaption}` };
+        if (type === 'imageMessage') content = { image: media, caption: `📸 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡\n\n${mediaCaption}` };
+        else if (type === 'videoMessage') content = { video: media, caption: `🎥 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡\n\n${mediaCaption}` };
         else if (type === 'audioMessage') content = { audio: media, mimetype: "audio/mp4", ptt: false };
         else content = { image: media, caption: mediaCaption }; // stickers can't be statuses — post as image
 
@@ -65,6 +65,6 @@ async (conn, mek, m, { reply, pushname, q, isOwner, participants }) => {
         return reply("✅ Status posted.");
     } catch (err) {
         console.error("GROUPSTATUS ERROR:", err.message);
-        return reply(`❌ ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 STATUS ERROR\n\n${err.message}`);
+        return reply(`❌ 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ STATUS ERROR\n\n${err.message}`);
     }
 });

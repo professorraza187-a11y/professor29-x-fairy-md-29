@@ -16,14 +16,14 @@ module.exports = {
   name: 'bio',
   aliases: ['services', 'service', 'mybio', 'about', 'hire', 'adsservices'],
   category: 'general',
-  description: '💼 PROFESSOR²⁹ MD bio aur AI ads services',
+  description: '💼 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ bio aur AI ads services',
   usage: '.bio',
 
   async execute(sock, msg, args, extra) {
     const link = dmLink();
     const text =
       `╔═══════════════════╗\n` +
-      `   👑 *PROFESSOR²⁹ MD BIO* 👑\n` +
+      `   👑 *𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ BIO* 👑\n` +
       `╚═══════════════════╝\n\n` +
       `🎬 *SERVICES:*\n\n` +
       `🤖 AI Ads Creator\n` +
