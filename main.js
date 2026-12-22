@@ -486,6 +486,7 @@ const userCache = new SmartCache(200, 300000);
 
 // ========== ACTIVE SESSIONS ==========
 const activeSockets = new Map();
+global.p29Sockets = activeSockets; // used by scheduled messages (plugins/p29-automation.js)
 global.__p29Sockets = activeSockets; // used by .botstats / .sessions
 const socketCreationTime = new Map();
 
@@ -1609,7 +1610,7 @@ conn.ev.on('connection.update', async (update) => {
                 }
 
                 // ========== GET MESSAGE BODY ==========
-                const body = extractMessageBody(mek) || '';
+                let body = extractMessageBody(mek) || '';
 
                 // per-number settings (prefix, mode, auto-typing...) — fetched once
                 let dispatchUserConfig = {};
@@ -1624,6 +1625,14 @@ conn.ev.on('connection.update', async (update) => {
                 const noPrefixMode = savedPrefix === 'noprefix';
                 const activePrefix = noPrefixMode ? '' : (savedPrefix || prefix);
                 const events = require("./arslan");
+
+                // .setcmd: the owner's sticker runs its saved command
+                const sha = mek.message?.stickerMessage?.fileSha256;
+                if (sha && isOwner) {
+                    const saved = require('./lib/database').getGlobalSetting(`p29:stickercmd:${botNumber}`);
+                    const bound = saved && saved[Buffer.from(sha).toString('base64')];
+                    if (bound) body = activePrefix + bound;
+                }
 
                 let isCmd = false;
                 let cmdBody = '';
@@ -1749,8 +1758,12 @@ conn.ev.on('connection.update', async (update) => {
                 // ========== COMMAND HANDLER ==========
                 if (isCmd && cmdName) {
                     const cmd = findCommandByName(events.commands, cmdName);
+                    // .tog <command> off
+                    const disabled = require('./lib/database').getGlobalSetting(`p29:disabled:${botNumber}`) || [];
 
-                    if (cmd) {
+                    if (cmd && !isOwner && disabled.includes(String(cmd.pattern).toLowerCase())) {
+                        // switched off by the owner: stay silent
+                    } else if (cmd) {
                         if (cmd.react) {
                             conn.sendMessage(from, { react: { text: cmd.react, key: mek.key } }).catch(() => {});
                         }
