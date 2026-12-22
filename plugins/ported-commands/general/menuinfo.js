@@ -94,20 +94,12 @@ module.exports = {
       const filePath = path.join(tmpdir(), fileName);
       fs.writeFileSync(filePath, content, 'utf8');
 
-      // Get bot image for thumbnail
-      const imagePath = path.join(__dirname, '../../utils/bot_image.jpg');
-      let imageBuffer = null;
-      if (fs.existsSync(imagePath)) {
-        imageBuffer = fs.readFileSync(imagePath);
-      }
-
-      // Send as document with optional thumbnail
+      // Send as document
       await sock.sendMessage(from, {
         document: fs.readFileSync(filePath),
         fileName: fileName,
         mimetype: 'text/plain',
         caption: `📄 *Command List Generated*\n\n📦 ${require("../../../lib/cmdcount").countCommands()} commands\n📅 ${timestamp}`,
-        thumbnail: imageBuffer,
         contextInfo: {
           forwardingScore: 1,
           isForwarded: true,

@@ -97,31 +97,11 @@ module.exports = {
           }
         };
 
-        // Image: local bot_image.jpg first, fallback to profile picture
-        const imagePath = path.join(__dirname, '../../utils/bot_image.jpg');
-        let image = null;
-        if (fs.existsSync(imagePath)) {
-          image = fs.readFileSync(imagePath);
-        } else {
-          try {
-            image = { url: await sock.profilePictureUrl(sock.user.id, 'image') };
-          } catch {}
-        }
-
-        if (image) {
-          await sock.sendMessage(extra.from, {
-            image,
-            caption,
-            contextInfo,
-            mentions: [extra.sender]
-          }, { quoted: msg });
-        } else {
-          await sock.sendMessage(extra.from, {
-            text: caption,
-            contextInfo,
-            mentions: [extra.sender]
-          }, { quoted: msg });
-        }
+        await sock.sendMessage(extra.from, {
+          text: caption,
+          contextInfo,
+          mentions: [extra.sender]
+        }, { quoted: msg });
 
         saveGreeted(db, extra.sender, greeted);
       } finally {
