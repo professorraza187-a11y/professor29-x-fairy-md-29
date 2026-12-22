@@ -183,8 +183,9 @@ async function resolveBrandImage(brand) {
 }
 
 // ── Branded reply helper: every text reply from any command goes out
-//    with the sender's own custom bot image + channel-forward tag if they
-//    set one during pairing, otherwise the default ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 branding ──
+//    with the channel-forward tag. The DP (bot image) is added only for
+//    owner commands (withDp); .menu sends its own. The image is the custom
+//    one set during pairing, otherwise the default ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 branding ──
 // ── Cached per-number settings lookup: avoids hitting MongoDB on every
 //    single incoming message (fast response), and can't hang message
 //    processing forever if the DB is briefly slow/unreachable — falls back
@@ -290,7 +291,7 @@ function installFooter(conn) {
     };
 }
 
-async function brandedReply(conn, from, mek, text) {
+async function brandedReply(conn, from, mek, text, withDp = false) {
     // Accept anything (objects, numbers, errors) without crashing
     if (text === undefined || text === null) text = '';
     if (typeof text !== 'string') {
@@ -317,8 +318,8 @@ async function brandedReply(conn, from, mek, text) {
     // -> long replies go as a normal text message (still with "View channel")
     const tooLong = Array.from(text).length > 900;
 
-    // 1st try: branded image + caption (the bot's usual look)
-    if (!tooLong) try {
+    // Owner commands: branded image + caption
+    if (withDp && !tooLong) try {
         const imgSrc = await resolveBrandImage(brand);
         if (imgSrc && (Buffer.isBuffer(imgSrc) || imgSrc.url)) {
             return await conn.sendMessage(from, {
@@ -1562,7 +1563,7 @@ conn.ev.on('connection.update', async (update) => {
                                 groupAdmins,
                                 isBotAdmins,
                                 isAdmins,
-                                reply: (text) => brandedReply(conn, from, mek, text)
+                                reply: (text) => brandedReply(conn, from, mek, text, cmd.category === 'owner')
                             });
                         } catch (e) {
                             console.error('[Button] Command execution error:', e.message);
@@ -1755,7 +1756,10 @@ conn.ev.on('connection.update', async (update) => {
                         }
 
                         try {
-                            await cmd.function(conn, mek, m, ctx);
+                            const cmdCtx = cmd.category === 'owner'
+                                ? { ...ctx, reply: (text) => brandedReply(conn, from, mek, text, true) }
+                                : ctx;
+                            await cmd.function(conn, mek, m, cmdCtx);
                         } catch (e) {
                             console.error(`[ ❌ ] Command error (${cmdName}):`, e.stack || e.message);
                             try {
