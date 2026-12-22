@@ -141,51 +141,8 @@ const crypto = require('crypto');
 const FileType = require('file-type');
 const axios = require('axios');
 
-// ── Cache the default branding image once at boot instead of re-fetching
-//    the remote URL on every single command reply (big speed win) ──
-let cachedDefaultImage = null;
-(async () => {
-    try {
-        if (config.IMAGE_PATH && typeof config.IMAGE_PATH === 'string' && config.IMAGE_PATH.startsWith('http')) {
-            const resp = await axios.get(config.IMAGE_PATH, { responseType: 'arraybuffer', timeout: 10000 });
-            cachedDefaultImage = Buffer.from(resp.data);
-            console.log('🖼️  Default branding image cached in memory');
-        } else if (config.IMAGE_PATH && fs.existsSync(config.IMAGE_PATH)) {
-            cachedDefaultImage = fs.readFileSync(config.IMAGE_PATH);
-        }
-    } catch (e) {
-        console.error('⚠️ Could not cache default branding image:', e.message);
-    }
-})();
-
-// per-connection brand image cache: { [number]: Buffer }
-const brandImageCache = new Map();
-
-async function resolveBrandImage(brand) {
-    if (!brand || !brand.botImage) return cachedDefaultImage || { url: config.IMAGE_PATH };
-
-    if (brand.botImage.startsWith('data:')) {
-        // base64 data URI uploaded by the user
-        const base64 = brand.botImage.split(',')[1] || '';
-        return Buffer.from(base64, 'base64');
-    }
-
-    if (brandImageCache.has(brand.botImage)) return brandImageCache.get(brand.botImage);
-
-    try {
-        const resp = await axios.get(brand.botImage, { responseType: 'arraybuffer', timeout: 10000 });
-        const buf = Buffer.from(resp.data);
-        brandImageCache.set(brand.botImage, buf);
-        return buf;
-    } catch (e) {
-        return { url: brand.botImage }; // fall back to remote fetch by Baileys itself
-    }
-}
-
 // ── Branded reply helper: every text reply from any command goes out
-//    with the channel-forward tag. The DP (bot image) is added only for
-//    owner commands (withDp); .menu sends its own. The image is the custom
-//    one set during pairing, otherwise the default ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 branding ──
+//    with the channel-forward tag, text only. The bot DP is sent only by .menu ──
 // ── Cached per-number settings lookup: avoids hitting MongoDB on every
 //    single incoming message (fast response), and can't hang message
 //    processing forever if the DB is briefly slow/unreachable — falls back
@@ -291,7 +248,7 @@ function installFooter(conn) {
     };
 }
 
-async function brandedReply(conn, from, mek, text, withDp = false) {
+async function brandedReply(conn, from, mek, text) {
     // Accept anything (objects, numbers, errors) without crashing
     if (text === undefined || text === null) text = '';
     if (typeof text !== 'string') {
@@ -314,25 +271,6 @@ async function brandedReply(conn, from, mek, text, withDp = false) {
         }
     } : undefined;
 
-    // WhatsApp image captions get cut / fail when they are very long (fancy, lists...)
-    // -> long replies go as a normal text message (still with "View channel")
-    const tooLong = Array.from(text).length > 900;
-
-    // Owner commands: branded image + caption
-    if (withDp && !tooLong) try {
-        const imgSrc = await resolveBrandImage(brand);
-        if (imgSrc && (Buffer.isBuffer(imgSrc) || imgSrc.url)) {
-            return await conn.sendMessage(from, {
-                image: imgSrc,
-                caption: text,
-                ...(contextInfo ? { contextInfo } : {})
-            }, { quoted: mek });
-        }
-    } catch (e) {
-        console.error('[brandedReply] image reply failed, sending text instead:', e.message);
-    }
-
-    // Fallback: plain text, so a broken image URL never makes a command look dead
     try {
         return await conn.sendMessage(from, {
             text,
@@ -1431,13 +1369,7 @@ conn.ev.on('connection.update', async (update) => {
 
         if (!hasValidSession) {
             try {
-                const welcomeImgSource = (config.IMAGE_PATH && fs.existsSync(config.IMAGE_PATH))
-                    ? fs.readFileSync(config.IMAGE_PATH)
-                    : { url: config.IMAGE_PATH };
-                await conn.sendMessage(userJid, {
-                    image: welcomeImgSource,
-                    caption: connectedMsg
-                });
+                await conn.sendMessage(userJid, { text: connectedMsg });
                 console.log(`[Connected] Welcome message sent to ${sanitizedNumber}`);
             } catch (e) {
                 console.error('[Connected] Message error:', e.message);
@@ -1564,7 +1496,7 @@ conn.ev.on('connection.update', async (update) => {
                                 groupAdmins,
                                 isBotAdmins,
                                 isAdmins,
-                                reply: (text) => brandedReply(conn, from, mek, text, cmd.category === 'owner')
+                                reply: (text) => brandedReply(conn, from, mek, text)
                             });
                         } catch (e) {
                             console.error('[Button] Command execution error:', e.message);
@@ -1769,10 +1701,7 @@ conn.ev.on('connection.update', async (update) => {
                         }
 
                         try {
-                            const cmdCtx = cmd.category === 'owner'
-                                ? { ...ctx, reply: (text) => brandedReply(conn, from, mek, text, true) }
-                                : ctx;
-                            await cmd.function(conn, mek, m, cmdCtx);
+                            await cmd.function(conn, mek, m, ctx);
                         } catch (e) {
                             console.error(`[ ❌ ] Command error (${cmdName}):`, e.stack || e.message);
                             try {
