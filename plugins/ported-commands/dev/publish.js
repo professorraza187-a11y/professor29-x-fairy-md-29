@@ -190,7 +190,7 @@ module.exports = {
       db.setGlobalSetting(KEY_AUTH, secret);
       db.setGlobalSetting(KEY_VERIFIED, false);
 
-      const botName = config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+      const botName = config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
       const uri = `otpauth://totp/${encodeURIComponent(botName)}?secret=${secret}&issuer=${encodeURIComponent(botName)}`;
 
       await extra.reply(

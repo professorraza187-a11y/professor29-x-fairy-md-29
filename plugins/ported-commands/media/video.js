@@ -46,7 +46,7 @@ module.exports = {
         video: res.buffer,
         mimetype: 'video/mp4',
         fileName: `${finalTitle.replace(/[^\w\s-]/g, '').trim() || 'video'}.mp4`,
-        caption: `*${finalTitle}*\n\n> © ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩`,
+        caption: `*${finalTitle}*\n\n> © 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡`,
       }, { quoted: msg });
     } catch (error) {
       console.error('Video command error:', error.message);

@@ -36,7 +36,7 @@ module.exports = {
         return extra.reply(`❌ Calculation solve nahi ho saki. Apni expression check karein.`);
       }
 
-      const resultText = `*🧮 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Calculator*\n\n` +
+      const resultText = `*🧮 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Calculator*\n\n` +
         `📥 *Sawal:* \`${expression}\`\n` +
         `📤 *Jawab:* \`${result}\``;
 

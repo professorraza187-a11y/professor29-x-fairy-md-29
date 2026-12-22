@@ -90,7 +90,7 @@ module.exports = {
     }
 
     const header =
-      `*🎵 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Lyrics Finder*\n\n` +
+      `*🎵 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Lyrics Finder*\n\n` +
       `🎤 *Title:* ${result.title || songQuery}\n` +
       `👤 *Artist:* ${result.artist || 'Unknown Artist'}\n\n` +
       `📜 *Lyrics:*\n`;

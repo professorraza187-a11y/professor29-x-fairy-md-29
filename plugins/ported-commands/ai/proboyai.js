@@ -32,7 +32,7 @@ function clearMemory() {
 }
 
 function buildSystemPrompt(history) {
-  const corePrompt = `You are ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 AI, integrated inside the ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 WhatsApp bot, owned by 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩.
+  const corePrompt = `You are 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ AI, integrated inside the 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ WhatsApp bot, owned by 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩.
 Your mission: help users build, debug, and enhance WhatsApp bot plugins.
 You have memory — the conversation history below is your training data.
 Use it to improve your answers, avoid past mistakes, and suggest better solutions.
@@ -59,7 +59,7 @@ module.exports = {
   name: 'proboyai',
   aliases: ['ai', 'proboy', 'dev'],
   category: 'ai',
-  description: 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 AI developer with memory — builds plugins, debugs, learns from you.',
+  description: '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ AI developer with memory — builds plugins, debugs, learns from you.',
   usage: `${config.PREFIX}proboyai <your prompt>`,
   ownerOnly: false,
   modOnly: false,
@@ -78,7 +78,7 @@ module.exports = {
       }
 
       if (!args.length) {
-        await extra.reply(`🤖 *ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 AI* – Developer with memory\n\n_Usage:_ \`${this.usage}\`\n_Example:_ \`${config.PREFIX}proboyai create a ping command\`\n_Aliases:_ \`.ai\`, \`.proboy\`, \`.dev\`\n\n_Commands:_ \`${config.PREFIX}proboyai clear\` – wipe my memory\n\n*Features:*\n• Remembers past conversations\n• Learns from your corrections\n• Generates production-ready plugins\n• Saves plugins directly to bot folder\n• Includes full install/usage guide`);
+        await extra.reply(`🤖 *𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ AI* – Developer with memory\n\n_Usage:_ \`${this.usage}\`\n_Example:_ \`${config.PREFIX}proboyai create a ping command\`\n_Aliases:_ \`.ai\`, \`.proboy\`, \`.dev\`\n\n_Commands:_ \`${config.PREFIX}proboyai clear\` – wipe my memory\n\n*Features:*\n• Remembers past conversations\n• Learns from your corrections\n• Generates production-ready plugins\n• Saves plugins directly to bot folder\n• Includes full install/usage guide`);
         await extra.react('🧠');
         return;
       }

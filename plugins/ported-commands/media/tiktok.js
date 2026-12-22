@@ -91,11 +91,11 @@ module.exports = {
       // File system mein save karein
       fs.writeFileSync(filePath, videoRes.data);
 
-      const captionText = `*📥 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 TikTok HD*\n\n` +
+      const captionText = `*📥 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ TikTok HD*\n\n` +
         `👤 *Creator:* ${author}\n` +
         `📝 *Title:* ${title}\n` +
         `✨ *Quality:* Full HD (No Watermark)\n\n` +
-        `_Downloaded via ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩_`;
+        `_Downloaded via 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡_`;
 
       // WhatsApp par file send karein
       await sock.sendMessage(

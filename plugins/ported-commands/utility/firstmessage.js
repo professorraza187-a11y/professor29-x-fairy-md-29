@@ -83,7 +83,7 @@ module.exports = {
 
       pendingGreets.add(extra.sender);
       try {
-        const botName = config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+        const botName = config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
         const newsletterJid = config.CHANNEL_JID;
         const caption = message || `👋 Hello! Welcome to ${botName}.`;
 

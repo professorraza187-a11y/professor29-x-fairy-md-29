@@ -19,7 +19,7 @@ const categoryIcons = {
 const THEMES = [
     // 1. Classic sharp box
     {
-        header: (n, o, c, t, d) => `╭━━━❰ *${n}* ❱━━━┈⊷\n┃\n┃ *Owner*    : ${o}\n┃ 📦 *Commands* : *${c}*\n┃ ⏰ *Time*     : ${t}\n┃ 📅 *Date*     : ${d}\n┃ 🚀 *Platform* : ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩\n┃\n╰━━━━━━━━━━━━━━━━━━━┈⊷`,
+        header: (n, o, c, t, d) => `╭━━━❰ *${n}* ❱━━━┈⊷\n┃\n┃ *Owner*    : ${o}\n┃ 📦 *Commands* : *${c}*\n┃ ⏰ *Time*     : ${t}\n┃ 📅 *Date*     : ${d}\n┃ 🚀 *Platform* : 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡\n┃\n╰━━━━━━━━━━━━━━━━━━━┈⊷`,
         cat: (icon, cat) => `\n╭─❖ ${icon} *${cat}* ❖─╮`,
         bullet: c => `│ ➤ ${c}`,
         catEnd: `╰────────────────╯`,
@@ -122,7 +122,7 @@ cmd({
         if (!config.CHANNEL_JID) {
             try { await Promise.race([require('../lib/chreact').resolveChannelJid(conn), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
         }
-        const botDisplayName = (brand && brand.botName) || config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+        const botDisplayName = (brand && brand.botName) || config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
         const channelJid = (brand && brand.channelJid) || config.CHANNEL_JID;
 
         let grouped = {};

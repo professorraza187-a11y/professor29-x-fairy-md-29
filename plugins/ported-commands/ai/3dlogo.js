@@ -36,7 +36,7 @@ module.exports = {
             }
 
             // Send all generated images
-            const botName = config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+            const botName = config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
             for (let i = 0; i < images.length; i++) {
                 const imageUrl = images[i];
                 const caption = i === 0 

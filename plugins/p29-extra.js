@@ -411,7 +411,7 @@ def('botstats', ['bstats', 'botinfo'], 'owner', 'Bot ki poori stats', '📈', as
     const names = require('../lib/cmdcount').listCommands();
     const mem = process.memoryUsage();
     const sessions = global.__p29Sockets ? global.__p29Sockets.size : '—';
-    reply(`📈 *PROFESSOR²⁹ MD — Stats*\n\n• Commands: *${names.size}*\n• Connected numbers: *${sessions}*\n• Uptime: *${fmtUp(process.uptime())}*\n• RAM (bot): *${mb(mem.rss)}*\n• Node: *${process.version}*\n• Platform: *${os.platform()} ${os.arch()}*`);
+    reply(`📈 *𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ — Stats*\n\n• Commands: *${names.size}*\n• Connected numbers: *${sessions}*\n• Uptime: *${fmtUp(process.uptime())}*\n• RAM (bot): *${mb(mem.rss)}*\n• Node: *${process.version}*\n• Platform: *${os.platform()} ${os.arch()}*`);
 });
 
 def('sessions', ['connected', 'activesessions'], 'owner', 'Kitne numbers connected hain (sirf owner)', '🔗', async (c, mek, m, { isOwner, reply }) => {

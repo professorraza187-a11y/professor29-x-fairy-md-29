@@ -359,7 +359,7 @@ const AntiDelete = require('./lib/antidelete');
 // ========== SETTINGS.JS SE VALUES ==========
 const prefix = config.PREFIX || '.';
 const mode = config.MODE || config.WORK_TYPE || 'public';
-const BOT_NAME = config.BOT_NAME || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+const BOT_NAME = config.BOT_NAME || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
 const OWNER_NAME = config.OWNER_NAME || '𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩';
 const OWNER_NUMBER = config.OWNER_NUMBER || [];
 
@@ -769,7 +769,7 @@ function getConnectionStatus(number) {
 
 function arslanLog(message, type = 'info') {
     const icons = { info: '📝', success: '✅', error: '❌', warning: '⚠️', debug: '🐛' };
-    console.log(`${icons[type] || '📝'} [ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩] ${new Date().toISOString()}: ${message}`);
+    console.log(`${icons[type] || '📝'} [𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡] ${new Date().toISOString()}: ${message}`);
 }
 
 // ========== LOAD PLUGINS ==========
@@ -1790,7 +1790,7 @@ conn.ev.on('connection.update', async (update) => {
         });
 
     } catch (err) {
-        arslanLog(`ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Pair error: ${err.message}`, 'error');
+        arslanLog(`𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Pair error: ${err.message}`, 'error');
         if (res && !res.headersSent) return res.json({ error: 'Internal Server Error', details: err.message });
     } finally {
         if (connectionLockKey) global[connectionLockKey] = false;
@@ -2398,7 +2398,7 @@ router.get('/api/commands', (req, res) => {
 router.get('/api/info', (req, res) => {
     const t0 = Date.now();
     res.json({
-        botName: 'PROFESSOR²⁹ MD',
+        botName: '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡',
         owner: 'Professor²⁹ Raza',
         channel: config.CHANNEL_LINK,
         youtube: config.YOUTUBE_LINK || 'https://youtube.com/@as_base_786',

@@ -1,7 +1,7 @@
 {
   "name": "professor29-md-bot",
   "version": "2.0.0",
-  "description": "WhatsApp Bot Base — ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩, powered by 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩",
+  "description": "WhatsApp Bot Base — 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡, powered by 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩",
   "main": "index.js",
   "engines": {
     "node": "22.x"

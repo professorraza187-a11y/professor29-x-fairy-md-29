@@ -15,7 +15,7 @@ module.exports = {
       // Agar user ne error log nahi diya
       if (!errorLog) {
         return extra.reply(
-          `*🐛 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Code Debugger*\n\n` +
+          `*🐛 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Code Debugger*\n\n` +
           `Sahi tareeqa:\n` +
           `\`${prefix}debug TypeError: Cannot read properties of undefined (reading 'chats')\`\n\n` +
           `_Ya apne kharab code ka error paste karein._`
@@ -38,7 +38,7 @@ module.exports = {
         return extra.reply(`❌ AI debug solution nahi de saka. Dobara try karein.`);
       }
 
-      const formattedReply = `*🛠️ ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Debug Report*\n\n${aiSolution}`;
+      const formattedReply = `*🛠️ 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Debug Report*\n\n${aiSolution}`;
 
       await extra.reply(formattedReply);
       await extra.react('✅');

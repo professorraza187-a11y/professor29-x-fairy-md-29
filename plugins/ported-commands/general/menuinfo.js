@@ -43,7 +43,7 @@ module.exports = {
       }
 
       // Build the text content
-      const botName = cfg.botName || 'ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩';
+      const botName = cfg.botName || '𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡';
       const timestamp = new Date().toLocaleString();
       let content = `╔════════════════════════════════════╗\n`;
       content += `║        ${botName} - COMMAND LIST         ║\n`;

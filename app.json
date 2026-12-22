@@ -1,9 +1,9 @@
 {
-  "name": "ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩",
+  "name": "𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡",
   "description": "WhatsApp bot with pairing-code login, group admin tools, and an admin dashboard — powered by 𝑃𝑅𝜣𝐹𝛯𝑺𝑺𝜣𝑅 ²⁹ 𝑅𝜦𝑍𝜦🇦🇱 ᒪEGᑎEᗪ ᖴᗩIᖇY 🚩",
   "logo": "",
   "repository": "https://github.com/YOUR-GITHUB-USERNAME/Professor29-MD-Bot",
-  "keywords": ["ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩", "whatsapp-bot"],
+  "keywords": ["𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡", "whatsapp-bot"],
   "stack": "heroku-22",
   "success_url": "/",
   "buildpacks": [

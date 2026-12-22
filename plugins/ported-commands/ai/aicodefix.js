@@ -30,7 +30,7 @@ module.exports = {
       const resultText = response.data;
 
       // Final reply
-      await extra.reply(`*🧑‍💻 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Code Fixer*\n\n${resultText}`);
+      await extra.reply(`*🧑‍💻 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Code Fixer*\n\n${resultText}`);
       await extra.react('✅');
 
     } catch (error) {

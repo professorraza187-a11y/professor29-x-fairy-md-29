@@ -36,7 +36,7 @@ module.exports = {
       const operator = data.operator ? data.operator.name : 'Unknown';
       const opRegion = data.operator ? data.operator.region : 'Unknown';
 
-      const resultText = `*🔍 ᑭᖇOᖴESSOᖇ ²⁹ ᗰᗪ🍷🚩 Number Lookup*\n\n` +
+      const resultText = `*🔍 𝛲𝛤𝛩𝐹𝛴𝑆𝑆𝛩𝛤²⁹ ᗰᗪᥫ᭡ Number Lookup*\n\n` +
         `📱 *Number:* +${cleanNumber}\n` +
         `🌍 *Country:* ${country} (${capital})\n` +
         `🏙️ *Region/State:* ${region}\n` +
