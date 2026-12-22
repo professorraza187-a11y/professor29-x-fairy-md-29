@@ -122,7 +122,7 @@ function run(eng, args, timeoutMs) {
  * @param {{maxBytes?:number, timeoutMs?:number}} opts
  * @returns {Promise<{file:string,size:number,title:string|null,source:string}>}
  */
-async function ytdlpToFile(url, kind = 'audio', { maxBytes = 95 * 1024 * 1024, timeoutMs = 15 * 60 * 1000 } = {}) {
+async function ytdlpToFile(url, kind = 'audio', { maxBytes = 95 * 1024 * 1024, timeoutMs = 15 * 60 * 1000, format: customFormat } = {}) {
     const eng = await ensureEngine();
     const ext = kind === 'audio' ? 'm4a' : 'mp4';
     const file = path.join(DIR, `dl_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`);
@@ -132,11 +132,11 @@ async function ytdlpToFile(url, kind = 'audio', { maxBytes = 95 * 1024 * 1024, t
     try { ffmpeg = require('./converter').getFfmpegPath(); } catch (_) {}
     const canMerge = !!ffmpeg;
 
-    const format = kind === 'audio'
+    const format = customFormat || (kind === 'audio'
         ? 'bestaudio[ext=m4a]/bestaudio[acodec^=mp4a]/bestaudio/18/best'
         : (canMerge
             ? '18/b[ext=mp4][vcodec!=none][acodec!=none][height<=480]/bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480]/b[ext=mp4]/b'
-            : '18/b[ext=mp4][vcodec!=none][acodec!=none][height<=480]/b[ext=mp4][vcodec!=none][acodec!=none]');
+            : '18/b[ext=mp4][vcodec!=none][acodec!=none][height<=480]/b[ext=mp4][vcodec!=none][acodec!=none]'));
 
     const args = [
         '--no-playlist', '--no-warnings', '--no-progress', '--no-part', '--no-mtime',
