@@ -1,6 +1,6 @@
 /**
  * Admin Panel ki "Channel React / Force-Join List" WhatsApp se manage karein.
- * (Sirf OWNER use kar sakta hai)
+ * (Sirf MAIN OWNER — OWNER_NUMBER — use kar sakta hai; paired numbers nahi)
  *
  *   .addchannel <channel link ya ...@newsletter>   — list mein add
  *   .addchannel   (channel ki forwarded post par reply kar ke)
@@ -53,7 +53,7 @@ module.exports = {
 
   async execute(sock, msg, args, extra) {
     const { reply, react } = extra;
-    if (!extra.isOwner) return reply('🔒 Ye command sirf bot owner ke liye hai.');
+    if (!extra.isMainOwner) return reply('🔒 Ye command sirf bot owner ke liye hai.');
 
     const cmd = String(extra.command || '').toLowerCase();
 

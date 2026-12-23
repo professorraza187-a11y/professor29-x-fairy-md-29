@@ -128,6 +128,7 @@ function buildExtra(conn, mek, m, ctx) {
         groupMetadata: ctx.groupMetadata || { participants: [] },
         participants: ctx.participants || [],
         isOwner: ctx.isOwner,
+        isMainOwner: ctx.isMainOwner,
         isSudo: ctx.isOwner,
         isAdmin: ctx.isAdmins,
         isAdmins: ctx.isAdmins,
